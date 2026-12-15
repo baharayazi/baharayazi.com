@@ -11,6 +11,7 @@ export type OutputType =
   | 'research'
   | 'skills'
   | 'education'
+  | 'activities'
   | 'contact'
   | 'cv'
   | 'ls'
@@ -47,6 +48,10 @@ export const COMMAND_MAP: Record<string, OutputType> = {
   research: 'research',
   skills: 'skills',
   education: 'education',
+  activities: 'activities',
+  teaching: 'activities',
+  leadership: 'activities',
+  volunteering: 'activities',
   contact: 'contact',
   email: 'contact',
   links: 'contact',
@@ -83,6 +88,7 @@ export const SHAREABLE_SECTIONS = new Set<OutputType>([
   'research',
   'skills',
   'education',
+  'activities',
   'contact',
   'cv',
 ]);

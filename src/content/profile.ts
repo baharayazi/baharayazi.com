@@ -29,6 +29,18 @@ export interface EducationItem {
   details?: string[];
 }
 
+export interface ActivityItem {
+  role: string;
+  org: string;
+  period: string;
+  details?: string[];
+}
+
+export interface ActivityGroup {
+  label: string;
+  items: ActivityItem[];
+}
+
 export interface HelpCommand {
   command: string;
   description: string;
@@ -64,7 +76,8 @@ export interface ProfileData {
   projects: {
     header: string;
     items: ProjectItem[];
-    coursework: string;
+    /** Optional extra line under the project list. */
+    coursework?: string;
     footerText: string;
     githubUrl: string;
   };
@@ -77,6 +90,7 @@ export interface ProfileData {
   };
   skills: SkillCategory[];
   education: EducationItem[];
+  activities: ActivityGroup[];
   contact: {
     email: string;
     linkedin: string;
@@ -96,7 +110,7 @@ export const profile: ProfileData = {
   meta: {
     title: 'Bahar Ayazi — Software engineer and MASc researcher',
     description:
-      'Bahar Ayazi is a software engineer and MASc student in Computer Engineering at the University of Victoria, with a background in backend systems and a growing interest in machine learning and security.',
+      'Bahar Ayazi is a software engineer and MASc student in Computer Engineering at the University of Victoria, applying machine learning to anomaly detection and security after 3+ years of building reliable software in industry.',
     canonicalUrl: 'https://baharayazi.com/',
     prompt: 'bahar@baharayazi.com:~$',
     windowTitle: 'bahar@baharayazi.com',
@@ -106,13 +120,14 @@ export const profile: ProfileData = {
     name: 'Bahar Ayazi',
     line1: 'Software engineer · MASc student in Computer Engineering at the University of Victoria',
     line2:
-      'Backend systems and APIs, now exploring machine learning and security in grad school.',
+      'Building reliable software for 3+ years, now learning how machine learning can spot anomalies and keep systems secure.',
     facts: [
-      { label: 'role', value: 'Software engineer, 3+ years in backend' },
+      { label: 'role', value: 'Software engineer, 3+ years in industry' },
       { label: 'study', value: 'MASc Computer Engineering · University of Victoria' },
-      { label: 'exploring', value: 'Machine learning · security · systems' },
+      { label: 'research', value: 'Security of a robotic cell · ACIS Lab' },
+      { label: 'exploring', value: 'Machine learning · anomaly & fraud detection · security' },
       { label: 'shipped', value: 'APIs at 1.2M+ requests/day · banking middleware · payments' },
-      { label: 'speaks', value: 'English · Persian' },
+      { label: 'based', value: 'Victoria, BC, Canada' },
     ],
     hint: 'Type help, or tap a command below.',
   },
@@ -120,9 +135,9 @@ export const profile: ProfileData = {
     paragraph1:
       'I am a software engineer with 3+ years of experience building reliable backend systems, APIs and data pipelines, now an MASc student in Computer Engineering at the University of Victoria.',
     paragraph2:
-      'In industry I optimized slow APIs and databases, automated manual financial workflows, and integrated new platforms with legacy systems. In grad school I am exploring machine learning and security through research and coursework, and I care about reproducible, well-tested work.',
+      'In industry I optimized slow APIs and databases, automated manual financial workflows, and integrated new platforms with legacy systems. In my research and coursework I apply machine learning to anomaly and fraud detection, with a focus on reproducible, well-tested pipelines.',
     paragraph3:
-      'I work closely with product, business and data teams to turn requirements into practical solutions.',
+      'I love stepping into new fields: right now that means machine learning, security and robotic systems. I also lead technology at UVEC, the UVic Entrepreneurship Club, and I enjoy working with product, business and data teams to turn requirements into practical solutions.',
   },
   experience: [
     {
@@ -131,8 +146,10 @@ export const profile: ProfileData = {
       period: 'Sep 2025 – Jul 2026',
       bullets: [
         'Developed application-layer services and internal APIs for a middleware platform supporting infrastructure operations in a large-scale banking environment, integrating Kafka, Redis, Consul, ZooKeeper, ActiveMQ and Elasticsearch.',
-        'Investigated the legacy architecture and refactored components into a modular structure.',
+        'Investigated legacy architecture and infrastructure tools, identified maintainability and scalability limitations, and refactored components into a modular structure.',
         'Worked on security-sensitive banking infrastructure involving access control, authentication, auditability and reliability.',
+        'Independently learned unfamiliar infrastructure technologies and built custom components when existing packages did not meet project requirements.',
+        "Translated infrastructure-team requirements and workflow gaps into features; reviewed backend and frontend code and performed end-to-end testing from the perspective of the platform's technical users.",
       ],
     },
     {
@@ -141,8 +158,10 @@ export const profile: ProfileData = {
       period: 'Nov 2024 – Sep 2025',
       bullets: [
         'Developed data-driven backend workflows for service estimation, pricing, scheduling, provider assignment and order management on a platform combining online laundry and on-site cleaning.',
+        'Designed logic that combines service type, item characteristics, duration, location, provider availability and capabilities to support estimation and assignment decisions.',
         'Designed a concurrency-safe shared wallet and payment architecture connecting a new Django application with a legacy .NET application across separate databases.',
         'Reverse-engineered business rules from the legacy .NET application and reimplemented them in Python/Django while preserving data integrity.',
+        'Worked with product and engineering stakeholders to evaluate alternative solutions, identify edge cases, race conditions and data consistency risks, and design extensible workflows.',
       ],
     },
     {
@@ -151,8 +170,10 @@ export const profile: ProfileData = {
       period: 'Mar 2024 – Nov 2024',
       bullets: [
         'Developed backend APIs for a real-time cryptocurrency social platform with high-frequency market-data flows and performance-sensitive endpoints.',
-        'Proposed and shipped a lightweight keyword-based search for an immediate product need, keeping a migration path to Elasticsearch.',
+        'Translated product requirements into backend workflows and scalable API designs, balancing performance and user experience.',
+        'Proposed and shipped a lightweight keyword-based search to meet an immediate product need while keeping a migration path to Elasticsearch.',
         'Contributed to migrating a monolithic application toward microservices in a high-concurrency environment.',
+        'Proactively identified product improvements and implemented new features with stakeholders.',
       ],
     },
     {
@@ -161,9 +182,12 @@ export const profile: ProfileData = {
       period: 'Jan 2023 – Nov 2024',
       bullets: [
         'Developed and maintained backend services across B2B, B2C, service-center and agent-facing products handling over 1.2 million API requests per day.',
-        'Brought a product-inventory API from several minutes to the millisecond range in production with caching, query optimization and targeted SQL.',
-        'Designed an automated refund workflow with business-rule validation, payment-gateway integration and safeguards against duplicate refunds, cutting processing time from about one week to 24–72 hours.',
-        'Built asynchronous synchronization services with Celery and mentored junior backend developers.',
+        'Optimized a product-inventory API whose response time could reach several minutes, using caching, query optimization and targeted SQL to bring it into the millisecond range in production.',
+        'Designed and implemented an automated refund workflow with business-rule validation, payment-gateway integration and concurrency safeguards against duplicate refunds, cutting processing time from about one week to 24–72 hours and removing the manual process through a staged rollout.',
+        'Collaborated with BI specialists on complex SQL and reporting requirements, validating data logic against backend business rules.',
+        'Built asynchronous synchronization services with Celery and improved authentication mechanisms and backend reliability.',
+        'Collaborated with frontend developers and product designers on user flows and API structures.',
+        'Mentored junior backend developers through onboarding, code reviews and technical guidance.',
       ],
     },
   ],
@@ -174,10 +198,24 @@ export const profile: ProfileData = {
         title: 'RAFE: Reliability-Aware Fraud Evidence Fusion',
         meta: 'Team lead (4 members) · UVic Data Mining · Fall 2026',
         description:
-          'A multi-agent fraud detector that splits each transaction into transaction, identity and behavioral feature sub-spaces, scores each with a lightweight agent, and fuses the scores with validation-measured reliability weights.',
+          'A multi-agent fraud detector that splits each transaction into transaction, identity and behavioral feature sub-spaces, scores each with a lightweight agent, and fuses the scores with validation-measured reliability weights; agents with no evidence for a transaction do not vote. Built end to end on 590K IEEE-CIS transactions with a leakage-free chronological split, and fully reproducible from a fresh clone.',
         highlight:
-          'On 590K IEEE-CIS transactions: matched a centralized XGBoost baseline (PR-AUC 0.521 vs 0.517) at 2.8 ms per transaction, and improved PR-AUC by 20% on the 79% of transactions that lack identity data.',
-        stack: ['Python', 'scikit-learn', 'XGBoost', 'pandas', 'pytest'],
+          'Matched a centralized XGBoost baseline (PR-AUC 0.521 vs 0.517) at 2.8 ms per transaction, and improved PR-AUC by 20% (0.230 vs 0.192) on the 79% of transactions that lack identity data.',
+        stack: ['Python', 'scikit-learn', 'XGBoost', 'pandas', 'pytest', 'uv'],
+      },
+      {
+        title: 'Blockchain projects',
+        meta: 'ECE 519C · Fall 2026',
+        description:
+          'A vanity address generator, proof-of-work mining and a 3-node P2P network, plus Campus Cafe smart contracts deployed to the Sepolia testnet and tested with Foundry.',
+        stack: ['Python', 'Solidity', 'Foundry', 'Ethereum'],
+      },
+      {
+        title: 'Firewall and IDS projects',
+        meta: 'ECE 519B · Fall 2026',
+        description:
+          'Built and tested firewall ACLs across Staff, DMZ and Outside zones, and built an intrusion detection system with Snort 3.',
+        stack: ['Cisco Packet Tracer', 'Snort 3'],
       },
       {
         title: 'Paper2Slides',
@@ -208,33 +246,43 @@ export const profile: ProfileData = {
         href: 'https://github.com/baharayazi/task-manager',
       },
     ],
-    coursework:
-      'Also: a blockchain from scratch with vanity addresses, proof-of-work mining and a 3-node P2P network (ECE 519C), and stateless firewall ACLs across Staff, DMZ and Outside zones (ECE 519B).',
     footerText: 'More on github.com/baharayazi.',
     githubUrl: 'https://github.com/baharayazi',
   },
   research: {
-    header: 'MASc research, University of Victoria',
-    title: 'Machine learning for system security',
+    header: 'MASc research · ACIS Laboratories, University of Victoria',
+    title: 'Security of a robotic cell',
     period: 'Fall 2026 – present',
     bullets: [
-      'Exploring how machine learning can help keep real-world systems safe and reliable.',
-      'Early days: more details will be shared as the work takes shape.',
+      'Working on the security component of a lab robotic cell, collecting data on its normal operating behavior to detect abnormal or unsafe behavior.',
+      'Designing the approach to generalize to other systems beyond the robotic cell.',
     ],
-    interests: 'machine learning, security, distributed systems, and whatever turns out to be interesting along the way.',
+    interests:
+      'machine learning for anomaly and fraud detection, security, distributed systems, and whatever turns out to be interesting along the way.',
   },
   skills: [
     { label: 'Languages', skills: 'Python, SQL' },
     { label: 'Frameworks', skills: 'Django, Flask, FastAPI' },
-    { label: 'ML & data', skills: 'scikit-learn, XGBoost, Pandas, NumPy' },
+    {
+      label: 'ML & data',
+      skills: 'scikit-learn, XGBoost, Pandas, NumPy, logistic regression, k-NN, neural networks',
+    },
     {
       label: 'Messaging',
       skills: 'Kafka, Redis, ZooKeeper, Consul, ActiveMQ, Elasticsearch, Celery',
     },
     { label: 'Databases', skills: 'PostgreSQL, MySQL, MSSQL' },
-    { label: 'DevOps', skills: 'Docker, Linux, Git, GitHub, GitLab CI/CD' },
-    { label: 'Security', skills: 'JWT, OAuth2, OpenID Connect, LDAP, Cisco ACLs' },
-    { label: 'Testing', skills: 'Pytest, performance testing, end-to-end testing' },
+    { label: 'DevOps', skills: 'Docker, Linux, Git, GitHub, GitLab CI/CD, uv' },
+    { label: 'Security', skills: 'JWT, OAuth2, OpenID Connect, LDAP' },
+    {
+      label: 'Networks',
+      skills: 'Firewall ACLs, NAT, network zones, Snort 3 IDS, Cisco Packet Tracer',
+    },
+    {
+      label: 'Blockchain',
+      skills: 'Solidity, Ethereum (Sepolia), proof-of-work, UTXO, P2P networks',
+    },
+    { label: 'Testing', skills: 'Pytest, Foundry, performance testing, end-to-end testing' },
     { label: 'Spoken', skills: 'English (C1 / IELTS 7.0), Persian (native)' },
   ],
   education: [
@@ -245,6 +293,7 @@ export const profile: ProfileData = {
       details: [
         'Co-supervised by Dr. Ardeshir Shojaeinasab and Dr. Homayoun Najjaran',
         'Coursework: Data Mining, Firewalls and Intrusion Prevention, Blockchain',
+        'Spring 2027: Systems for Massive Datasets, Deep Reinforcement Learning',
       ],
     },
     {
@@ -253,6 +302,49 @@ export const profile: ProfileData = {
       period: '2018 – 2022',
       details: [
         'Relevant coursework: Fundamentals of Computer Engineering (A), Engineering Mathematics (A+), Numerical Methods (A)',
+      ],
+    },
+  ],
+  activities: [
+    {
+      label: 'Teaching',
+      items: [
+        {
+          role: 'Teaching Assistant (Instructor), MECH 458/554 Mechatronics',
+          org: 'Department of Mechanical Engineering, University of Victoria',
+          period: 'Jan – Apr 2027 (incoming)',
+        },
+        {
+          role: 'Academic Assistant (CBTF)',
+          org: 'Department of Computer Science, University of Victoria',
+          period: 'Jan – Apr 2027 (incoming)',
+        },
+        {
+          role: 'Marker, ECE 250 (Electric Circuits I)',
+          org: 'Department of Electrical and Computer Engineering, University of Victoria',
+          period: 'Fall 2026',
+        },
+      ],
+    },
+    {
+      label: 'Leadership & volunteering',
+      items: [
+        {
+          role: 'AI & Tech Director',
+          org: 'UVEC, the University of Victoria Entrepreneurship Club',
+          period: 'Nov 2026 – present',
+          details: ['Lead the club’s website, technology and events, including a redesign of uvec.ca.'],
+        },
+        {
+          role: 'Robotics Competition Judge',
+          org: 'Esquimalt High School',
+          period: 'Dec 2026',
+        },
+        {
+          role: 'Volunteer, Google DevFest Surrey 2026',
+          org: 'GDG Surrey, BCIT Burnaby',
+          period: 'Nov 2026',
+        },
       ],
     },
   ],
@@ -272,6 +364,7 @@ export const profile: ProfileData = {
     'research',
     'skills',
     'education',
+    'activities',
     'contact',
     'cv.pdf',
     'bahar.txt',
@@ -284,6 +377,7 @@ export const profile: ProfileData = {
     { command: 'research', description: 'What I am exploring in my MASc' },
     { command: 'skills', description: 'Languages, frameworks, systems and tooling' },
     { command: 'education', description: 'Degrees and coursework' },
+    { command: 'activities', description: 'Teaching, leadership and volunteering' },
     { command: 'contact', description: 'Email, GitHub and LinkedIn' },
     { command: 'cv', description: 'Download my CV' },
     { command: 'quick', description: 'Everything on one readable page, no typing' },
@@ -295,7 +389,7 @@ export const profile: ProfileData = {
     { command: 'help', description: 'Show this list' },
   ],
   aliases:
-    'resume → cv, work/jobs → experience, email/links/github/linkedin → contact, ?/man → help, info → whoami, gui/tldr → quick, play → game. cd, cat and open work too (try: cat about). Share a section with a link like baharayazi.com/?cmd=projects.',
+    'resume → cv, work/jobs → experience, email/links/github/linkedin → contact, ?/man → help, info → whoami, teaching/leadership → activities, gui/tldr → quick, play → game. cd, cat and open work too (try: cat about). Share a section with a link like baharayazi.com/?cmd=projects.',
   notFound: (input: string) => {
     const truncated = input.length > 40 ? input.slice(0, 40) + '...' : input;
     return `command not found: ${truncated}. Type help for the list.`;

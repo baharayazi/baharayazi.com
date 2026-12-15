@@ -48,7 +48,7 @@ export const QuickView: React.FC<QuickViewProps> = ({ open, onClose }) => {
     }
   }, [open]);
 
-  const { whoami, about, experience, projects, research, education, skills, contact, cv } = profile;
+  const { whoami, about, experience, projects, research, education, activities, skills, contact, cv } = profile;
 
   return (
     <dialog
@@ -167,7 +167,7 @@ export const QuickView: React.FC<QuickViewProps> = ({ open, onClose }) => {
                       </p>
                     </article>
                   ))}
-                  <p className="text-term-dim">{projects.coursework}</p>
+                  {projects.coursework && <p className="text-term-dim">{projects.coursework}</p>}
                 </div>
               </Section>
 
@@ -201,6 +201,28 @@ export const QuickView: React.FC<QuickViewProps> = ({ open, onClose }) => {
                         </p>
                       ))}
                     </article>
+                  ))}
+                </div>
+              </Section>
+
+              <Section id="activities" title="Teaching & leadership">
+                <div className="space-y-6">
+                  {activities.map((group) => (
+                    <div key={group.label} className="space-y-3">
+                      <h4 className="font-mono text-xs font-semibold text-term-dim">{group.label}</h4>
+                      {group.items.map((item) => (
+                        <article key={`${item.role}-${item.period}`} className="space-y-0.5">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                            <h5 className="font-semibold">{item.role}</h5>
+                            <span className="font-mono text-xs text-term-dim">{item.period}</span>
+                          </div>
+                          <p className="text-term-dim">{item.org}</p>
+                          {item.details?.map((d) => (
+                            <p key={d}>{d}</p>
+                          ))}
+                        </article>
+                      ))}
+                    </div>
                   ))}
                 </div>
               </Section>

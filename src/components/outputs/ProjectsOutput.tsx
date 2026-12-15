@@ -41,7 +41,7 @@ export const ProjectsOutput: React.FC = () => {
           </li>
         ))}
       </ul>
-      <p className="text-term-dim">{profile.projects.coursework}</p>
+      {profile.projects.coursework && <p className="text-term-dim">{profile.projects.coursework}</p>}
       <div className="text-term-dim">
         More on{' '}
         <a

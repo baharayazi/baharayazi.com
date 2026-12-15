@@ -44,7 +44,7 @@ async function runTests() {
 
     const whoamiText = await page.$eval('div[role="log"]', (el) => el.textContent);
     assert(whoamiText.includes('Software engineer · MASc student in Computer Engineering at the University of Victoria'));
-    assert(whoamiText.includes('Machine learning · security · systems'));
+    assert(whoamiText.includes('Machine learning · anomaly & fraud detection · security'));
     assert(whoamiText.includes('Type help, or tap a command below.'));
     console.log('  ✔ whoami initial output matches specifications exactly');
 
@@ -72,7 +72,7 @@ async function runTests() {
     await sendCommand('about');
     let logText = await page.$eval('div[role="log"]', (el) => el.textContent);
     assert(logText.includes('3+ years of experience building reliable backend systems'));
-    assert(logText.includes('exploring machine learning and security'));
+    assert(logText.includes('apply machine learning to anomaly and fraud detection'));
     console.log('  ✔ "about" command passed');
 
     // experience
@@ -99,8 +99,8 @@ async function runTests() {
     // research
     await sendCommand('research');
     logText = await page.$eval('div[role="log"]', (el) => el.textContent);
-    assert(logText.includes('MASc research, University of Victoria'));
-    assert(logText.includes('Machine learning for system security'));
+    assert(logText.includes('MASc research · ACIS Laboratories, University of Victoria'));
+    assert(logText.includes('Security of a robotic cell'));
     console.log('  ✔ "research" command passed');
 
     // skills
@@ -121,6 +121,13 @@ async function runTests() {
     assert(logText.includes('University of Victoria · Sep 2026 – present'));
     assert(logText.includes('BSc, Mechanical Engineering (Biosystems)'));
     assert(logText.includes('Isfahan University of Technology · 2018 – 2022'));
+
+    await sendCommand('activities');
+    logText = await page.$eval('div[role="log"]', (el) => el.textContent);
+    assert(logText.includes('Teaching'));
+    assert(logText.includes('MECH 458/554 Mechatronics'));
+    assert(logText.includes('AI & Tech Director'));
+    console.log('  ✔ activities shows teaching and leadership');
     console.log('  ✔ "education" command passed');
 
     // contact
@@ -279,7 +286,7 @@ async function runTests() {
     // 6. Test Command Chips
     console.log('\nTest 6: Command chips interaction');
     const chipButtons = await page.$$('nav[aria-label="Quick command shortcuts"] button');
-    assert(chipButtons.length === 13, `Expected 13 chip buttons, got ${chipButtons.length}`);
+    assert(chipButtons.length === 14, `Expected 14 chip buttons, got ${chipButtons.length}`);
 
     // Click "education" chip
     const educationChip = (

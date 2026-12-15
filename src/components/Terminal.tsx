@@ -33,6 +33,7 @@ import { ProjectsOutput } from './outputs/ProjectsOutput';
 import { ResearchOutput } from './outputs/ResearchOutput';
 import { SkillsOutput } from './outputs/SkillsOutput';
 import { EducationOutput } from './outputs/EducationOutput';
+import { ActivitiesOutput } from './outputs/ActivitiesOutput';
 import { ContactOutput } from './outputs/ContactOutput';
 import { CvOutput } from './outputs/CvOutput';
 import { LsOutput } from './outputs/LsOutput';
@@ -549,6 +550,8 @@ export const Terminal: React.FC = () => {
         return <SkillsOutput />;
       case 'education':
         return <EducationOutput />;
+      case 'activities':
+        return <ActivitiesOutput />;
       case 'contact':
         return <ContactOutput />;
       case 'cv':

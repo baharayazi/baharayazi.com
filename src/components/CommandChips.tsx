@@ -16,6 +16,7 @@ export const CHIP_COMMANDS = [
   'research',
   'skills',
   'education',
+  'activities',
   'contact',
   'cv',
   'game',
