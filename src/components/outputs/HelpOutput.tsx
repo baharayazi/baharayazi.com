@@ -44,6 +44,9 @@ export const HelpOutput: React.FC = () => {
         ))}
       </div>
       <p className="text-term-dim">There are a few secrets too. Some of them look dangerous. Go ahead, try.</p>
+      <p className="text-term-dim">
+        Prefer a real terminal? Run <span className="text-term-prompt">curl baharayazi.com</span> from yours.
+      </p>
       <p className="pt-1 text-xs text-term-dim sm:text-[13px]">
         <span className="font-semibold text-term-text">Aliases: </span>
         {profile.aliases}

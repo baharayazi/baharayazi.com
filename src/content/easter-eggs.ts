@@ -137,6 +137,12 @@ export const FUN_REPLIES: Record<string, FunReply> = {
   pwd: { lines: ['/home/bahar'] },
   echo: { lines: ['echo echo echo... (it’s a static site, the acoustics are great)'] },
   git: { lines: ['usage: git log', 'That is the only git command here. It is a good one, though.'] },
+  curl: {
+    lines: [
+      'This site has a plain-text edition for real terminals.',
+      'Try it from yours: curl baharayazi.com',
+    ],
+  },
 };
 
 /* ------------------------------------------------------------------ */
